@@ -1,0 +1,21 @@
+# Code Owners for Monthly Timesheet Automation
+# These owners will be automatically requested for review when someone opens a pull request
+
+# Default owner for everything in the repo
+*       @scrumpokerboard
+
+# Python files require review from maintainers
+*.py    @scrumpokerboard
+
+# Configuration files need extra attention
+*.json  @scrumpokerboard
+
+# Documentation changes
+*.md    @scrumpokerboard
+
+# GitHub workflows and actions
+.github/        @scrumpokerboard
+
+# Critical setup scripts
+*.sh            @scrumpokerboard
+*.bat           @scrumpokerboard
