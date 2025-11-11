@@ -1,0 +1,4 @@
+schedule==1.2.2
+
+# Note: tkinter comes pre-installed with Python
+# If tkinter is not available, install Python from python.org

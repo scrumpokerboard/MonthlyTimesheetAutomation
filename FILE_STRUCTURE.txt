@@ -1,0 +1,85 @@
+📦 Timesheet_Automation_Package
+│
+├── 📚 DOCUMENTATION
+│   ├── README.md                      ⭐ Main setup guide (Mac & Windows)
+│   ├── QUICK_START.md                 ⚡ 5-minute quick setup
+│   ├── AUTOMATION_README.md           🤖 Detailed automation guide
+│   ├── SHARING_CHECKLIST.md           ✅ How to share this package
+│   ├── PACKAGE_SUMMARY.md             📋 Complete package overview
+│   └── FILE_STRUCTURE.txt             🗂️ This file
+│
+├── 💻 CORE SCRIPTS
+│   ├── generate_timesheet.py          📊 Timesheet generation logic
+│   ├── email_sender.py                📧 Email with HTML formatting
+│   ├── scheduler.py                   ⏰ Original scheduler
+│   ├── timesheet_gui.py               🖱️ GUI button interface
+│   └── auto_scheduler.py              🤖 Background automation
+│
+├── ⚙️ CONFIGURATION
+│   ├── config.template.json           📝 Config template (safe to share)
+│   ├── config.json                    🔒 YOUR config (DO NOT SHARE!)
+│   ├── public_holidays.json           📅 Holiday definitions
+│   └── requirements.txt               📦 Python dependencies
+│
+├── 🔧 SETUP SCRIPTS
+│   ├── setup_automation.sh            🍎 macOS automation setup
+│   ├── com.timesheet.automation.plist 🍎 macOS service config
+│   ├── run_scheduler.bat              🪟 Windows launcher
+│   ├── prepare_for_sharing.sh         🍎 Mac preparation script
+│   └── prepare_for_sharing.bat        🪟 Windows preparation script
+│
+└── 🚫 IGNORED FILES (auto-generated)
+    ├── .gitignore                     🔒 Git ignore rules
+    ├── .DS_Store                      🍎 macOS system file
+    ├── __pycache__/                   🐍 Python cache (excluded)
+    ├── scheduler.log                  📝 Activity log (excluded)
+    └── scheduler_error.log            ⚠️ Error log (excluded)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 STATISTICS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total Files:        20+
+Documentation:      6 files
+Python Scripts:     5 files
+Config Files:       4 files
+Setup Scripts:      5 files
+Platforms:          macOS, Windows, Linux
+Dependencies:       1 (schedule)
+Setup Time:         ~5 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For Users (Your Friends):
+  📖 Start Here:  QUICK_START.md
+  📚 Full Guide:  README.md
+  🐛 Problems:    README.md → Troubleshooting
+
+For You (Before Sharing):
+  🔒 Prepare:     ./prepare_for_sharing.sh (Mac)
+                  prepare_for_sharing.bat (Windows)
+  ✅ Checklist:   SHARING_CHECKLIST.md
+  📋 Overview:    PACKAGE_SUMMARY.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ USAGE OPTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Option 1 - GUI Button (Manual):
+  $ python3 timesheet_gui.py
+
+Option 2 - Manual Scheduler:
+  $ python3 auto_scheduler.py
+
+Option 3 - Full Automation (macOS):
+  $ ./setup_automation.sh
+
+Option 3 - Full Automation (Windows):
+  $ run_scheduler.bat
+  (Then setup in Task Scheduler)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
