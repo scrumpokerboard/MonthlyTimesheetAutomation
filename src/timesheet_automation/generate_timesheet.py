@@ -1,11 +1,16 @@
 import calendar
 from datetime import date, timedelta
 import json
+import os
 
 def generate_timesheet(year, month):
-    # Load public holidays
-    with open("public_holidays.json") as f:
-        holidays = [date.fromisoformat(d) for d in json.load(f)]
+    # Load public holidays from config folder
+    holidays_path = os.path.join(os.path.dirname(__file__), '../../config/public_holidays.json')
+    with open(holidays_path) as f:
+        holidays_data = json.load(f)
+        # Get holidays for the specified year, default to empty list
+        year_holidays = holidays_data.get(str(year), [])
+        holidays = [date.fromisoformat(d) for d in year_holidays]
     cal = calendar.Calendar()
     month_days = [d for d in cal.itermonthdates(year, month) if d.month == month]
     working_days = [d for d in month_days if d.weekday() < 5 and d not in holidays]

@@ -1,7 +1,13 @@
 import datetime
-from generate_timesheet import generate_timesheet
-from email_sender import send_email
 import json
+import os
+import sys
+
+# Add parent directory to path for imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
+
+from src.timesheet_automation.generate_timesheet import generate_timesheet
+from src.timesheet_automation.email_sender import send_email
 
 def is_last_working_day(year, month):
     import calendar
@@ -20,21 +26,21 @@ def format_table(rows):
 
 
 if __name__ == "__main__":
-    with open("config.json") as f:
+    config_path = os.path.join(os.path.dirname(__file__), '../../config/config.json')
+    with open(config_path) as f:
         config = json.load(f)
     today = datetime.date.today()
-    if is_last_working_day(today.year, today.month):
+
+    # Force send for testing - change to False for production
+    if True or is_last_working_day(today.year, today.month):
         rows = generate_timesheet(today.year, today.month)
         table_text = format_table(rows)
-        email_body = f"Hello Team,\n\nPlease find attached my timesheet for {today.strftime('%B %Y')}.\n\n{table_text}\nBest regards,\nVenkatesh\n816-204-0368"
-        send_email(config["sender_email"], config["app_password"], config["recipient_email"], f"Monthly Timesheet – {today.strftime('%B %Y')}", email_body)
-
-
-if True:  # Force send for testing
-    rows = generate_timesheet(today.year, today.month)
-    table_text = format_table(rows)
-email_body = f"""Hello Team,
+        email_body = f"""Hello Team,
 
 Please find attached my timesheet for {today.strftime('%B %Y')}.
-"""
-send_email(config["sender_email"], config["app_password"], config["recipient_email"], f"Monthly Timesheet – {today.strftime('%B %Y')}", email_body)
+
+{table_text}
+Best regards,
+Venkatesh
+816-204-0368"""
+        send_email(config["sender_email"], config["app_password"], config["recipient_email"], f"Monthly Timesheet – {today.strftime('%B %Y')}", email_body)

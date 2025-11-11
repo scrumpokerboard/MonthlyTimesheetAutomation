@@ -2,6 +2,25 @@
 
 Automatically generate and send monthly timesheets via email on the last working day of each month at 6:00 PM.
 
+> **📦 New Organized Structure!** The project now has a professional package structure with organized folders for source code, configuration, scripts, and documentation. See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) for details.
+
+## 🚀 Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Create your config
+cp config/config.template.json config/config.json
+# Edit config/config.json with your Gmail credentials
+
+# 3. Run the GUI
+python3 run_gui.py
+
+# OR run automated scheduler
+python3 run_scheduler.py
+```
+
 ## ✨ Features
 
 - 🤖 **Fully Automated**: Runs in the background and sends timesheets automatically

@@ -1,9 +1,15 @@
 import tkinter as tk
 from tkinter import messagebox
 import datetime
-from generate_timesheet import generate_timesheet
-from email_sender import send_email
 import json
+import os
+import sys
+
+# Add parent directory to path for imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
+
+from src.timesheet_automation.generate_timesheet import generate_timesheet
+from src.timesheet_automation.email_sender import send_email
 
 
 def format_table(rows):
@@ -21,8 +27,9 @@ def send_timesheet():
         send_button.config(state="disabled", text="Sending...")
         root.update()
 
-        # Load config
-        with open("config.json") as f:
+        # Load config from project root
+        config_path = os.path.join(os.path.dirname(__file__), '../../config/config.json')
+        with open(config_path) as f:
             config = json.load(f)
 
         # Generate timesheet
